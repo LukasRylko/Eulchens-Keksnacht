@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1a3f">
+<title>Eulchens Keksnacht</title>
+<meta name="claude:search" content="Ein weihnachtliches Mobile-Fangspiel im Pixel-Look. Eine Schneeeule, ein Pinguin oder ein Eichhörnchen fängt mit einem Teller fallende Lebkuchen und goldene Kipferl, weicht glühender Kohle aus und sammelt Sternschnuppen für doppelte Punkte. Verschneites Dorf bei Nacht, Schneefall, Musik und Highscore. Ähnlich wie klassische Catch-Arcade-Spiele.">
+
+<link rel="preload" href="fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="img/figur-eule.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+
+    <!-- Schneefall (Flocken werden per JS erzeugt, Animation per CSS) -->
+    <div id="snow"></div>
+
+    <!-- Anzeige oben: Punkte, Leben, Ton -->
+    <div id="hud">
+        <div id="score-box">
+            <img src="img/item-lebkuchen.png" alt="">
+            <span id="score">0</span>
+        </div>
+        <div id="lives">
+            <img class="heart" src="img/ui-herz-voll.png" alt="Leben">
+            <img class="heart" src="img/ui-herz-voll.png" alt="Leben">
+            <img class="heart" src="img/ui-herz-voll.png" alt="Leben">
+        </div>
+        <button class="sound-btn" aria-label="Ton an/aus">
+            <img src="img/ui-ton-an.png" alt="">
+        </button>
+    </div>
+
+    <!-- Booster-Anzeige (Sternschnuppe = doppelte Punkte) -->
+    <div id="booster">
+        <img src="img/item-sternschnuppe.png" alt="">
+        <span>x2 Punkte!</span>
+        <div id="booster-bar"><div id="booster-fill"></div></div>
+    </div>
+
+    <!-- Kurze Meldungen, z. B. "Schneller!" -->
+    <div id="toast"></div>
+
+    <!-- Die Spielfigur -->
+    <div id="player"></div>
+
+    <!-- STARTSCREEN -->
+    <div id="start-screen" class="screen visible">
+        <div class="panel">
+            <h1>Eulchens<br><span>Keksnacht</span></h1>
+            <p class="intro">Fang die Kekse, die vom Himmel fallen! Wisch mit dem Finger nach links und rechts.</p>
+
+            <ul class="legend">
+                <li><img src="img/item-lebkuchen.png" alt=""><span>Lebkuchen</span><b class="good">+1</b></li>
+                <li><img src="img/item-kipferl-gold.png" alt=""><span>Gold-Kipferl</span><b class="good">+3</b></li>
+                <li><img src="img/item-sternschnuppe.png" alt=""><span>Stern&shy;schnuppe</span><b class="star">x2</b></li>
+                <li><img src="img/item-kohle.png" alt=""><span>Kohle</span><b class="bad">-1 <img src="img/ui-herz-voll.png" alt="Leben"></b></li>
+            </ul>
+
+            <p class="choose-title">Wähle deine Figur:</p>
+            <div id="figures">
+                <button class="figure selected" data-figure="eule" aria-label="Schneeeule">
+                    <img src="img/figur-eule.png" alt=""><span>Eule</span>
+                </button>
+                <button class="figure" data-figure="pinguin" aria-label="Pinguin">
+                    <img src="img/figur-pinguin.png" alt=""><span>Pinguin</span>
+                </button>
+                <button class="figure" data-figure="eichhoernchen" aria-label="Eichhörnchen">
+                    <img src="img/figur-eichhoernchen.png" alt=""><span>Eichhörnchen</span>
+                </button>
+            </div>
+
+            <button id="start-btn" class="big-btn">Los geht's!</button>
+        </div>
+        <button class="sound-btn corner" aria-label="Ton an/aus">
+            <img src="img/ui-ton-an.png" alt="">
+        </button>
+    </div>
+
+    <!-- GAME-OVER-SCREEN -->
+    <div id="gameover-screen" class="screen">
+        <div class="panel">
+            <h2>Die Keksnacht<br>ist vorbei!</h2>
+            <img id="go-figure" src="img/figur-eule.png" alt="">
+            <p class="go-label">Deine Punkte</p>
+            <p id="final-score">0</p>
+            <p id="highscore">Rekord: 0</p>
+            <button id="restart-btn" class="big-btn">Nochmal spielen</button>
+            <button id="menu-btn" class="small-btn">Figur wechseln</button>
+        </div>
+    </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
